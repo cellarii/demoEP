@@ -33,7 +33,6 @@ namespace demoEP.Objects
         {
         }
 
-        // Описание формы объекта
         public virtual GraphicsPath getGraphicsPath()
         {
             return new GraphicsPath();
@@ -44,12 +43,12 @@ namespace demoEP.Objects
             var path1 = this.getGraphicsPath();
             var path2 = obj.getGraphicsPath();
 
-            path1.Transform(this.getTransform()); // трансформация применяется непосредственно
-            path2.Transform(obj.getTransform()); // к точкам пути
+            path1.Transform(this.getTransform());
+            path2.Transform(obj.getTransform());
 
-            var region = new Region(path1); // создается фигура как path1
-            region.Intersect(path2); // оставляем в ней только ту часть, где она пересекается с path2
-            return !region.IsEmpty(g); // отображаем в пикселях и проверяем, есть ли точки
+            var region = new Region(path1);
+            region.Intersect(path2);
+            return !region.IsEmpty(g);
         }
 
         public virtual void OverLap(BaseObject obj)

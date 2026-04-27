@@ -39,7 +39,7 @@
             // 
             pbMain.Location = new Point(62, 56);
             pbMain.Name = "pbMain";
-            pbMain.Size = new Size(1202, 543);
+            pbMain.Size = new Size(931, 543);
             pbMain.TabIndex = 0;
             pbMain.TabStop = false;
             pbMain.Paint += pbMain_Paint;
@@ -53,9 +53,9 @@
             // 
             // txtLog
             // 
-            txtLog.Location = new Point(999, 76);
+            txtLog.Location = new Point(999, 56);
             txtLog.Name = "txtLog";
-            txtLog.Size = new Size(251, 504);
+            txtLog.Size = new Size(251, 543);
             txtLog.TabIndex = 1;
             txtLog.Text = "";
             // 

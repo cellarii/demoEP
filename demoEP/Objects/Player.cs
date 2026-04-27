@@ -10,6 +10,7 @@ namespace demoEP.Objects
     internal class Player : BaseObject
     {
         public Action<Marker> OnMarkerOverlap;
+        public Action<Enemy> OnEnemyOverlap;
         public float vX, vY;
         public Player(float x, float y, float angle) : base(x, y, angle)
         {
@@ -32,9 +33,14 @@ namespace demoEP.Objects
         public override void OverLap(BaseObject obj)
         {
             base.OverLap(obj);
+
             if (obj is Marker)
             {
                 OnMarkerOverlap(obj as Marker);
+            }
+            if (obj is Enemy)
+            {
+                OnEnemyOverlap(obj as Enemy);
             }
         }
     }

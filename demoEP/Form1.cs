@@ -8,6 +8,8 @@ namespace demoEP
         List<BaseObject> objects = new();
         Player player;
         Marker marker;
+        Enemy enemy;
+        Random random = new Random();
         public Form1()
         {
             InitializeComponent();
@@ -20,12 +22,18 @@ namespace demoEP
             {
                 objects.Remove(m);
                 marker = null;
-            }; 
-            marker = new Marker(pbMain.Width / 2 + 50, pbMain.Height / 2 + 50, 0);
-            objects.Add(marker);
+            };
+            player.OnEnemyOverlap += (en) =>
+            {
+                objects.Remove(en);
+                enemy = null;
+                var newX = random.Next(15, pbMain.Width - 31);
+                var newY = random.Next(15, pbMain.Height - 31);
+                objects.Add(new Enemy(newX, newY, 0));
+            };
+            enemy = new Enemy(pbMain.Width / 4, pbMain.Height / 4, 0);
+            objects.Add(enemy);
             objects.Add(player);
-            objects.Add(new MyRectangle(50, 50, 0));
-            objects.Add(new MyRectangle(200, 100, 45));
         }
 
         private void pbMain_Paint(object sender, PaintEventArgs e)
