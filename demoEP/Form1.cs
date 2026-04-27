@@ -27,11 +27,11 @@ namespace demoEP
             {
                 objects.Remove(en);
                 enemy = null;
-                var newX = random.Next(15, pbMain.Width - 31);
-                var newY = random.Next(15, pbMain.Height - 31);
+                var newX = random.Next(50, pbMain.Width - 50);
+                var newY = random.Next(50, pbMain.Height - 50);
                 objects.Add(new Enemy(newX, newY, 0));
             };
-            enemy = new Enemy(pbMain.Width / 4, pbMain.Height / 4, 0);
+            enemy = new Enemy(random.Next(50, pbMain.Width - 50), random.Next(50, pbMain.Height - 50), 0);
             objects.Add(enemy);
             objects.Add(player);
         }
