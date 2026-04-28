@@ -10,6 +10,7 @@ namespace demoEP
         Marker marker;
         Enemy enemy;
         Random random = new Random();
+        int bonusCount = 0;
         public Form1()
         {
             InitializeComponent();
@@ -27,13 +28,18 @@ namespace demoEP
             {
                 objects.Remove(en);
                 enemy = null;
+                bonusCount += 1;
+                txtBonus.Text = "Очки: " + bonusCount;
                 var newX = random.Next(50, pbMain.Width - 50);
                 var newY = random.Next(50, pbMain.Height - 50);
                 objects.Add(new Enemy(newX, newY, 0));
             };
             enemy = new Enemy(random.Next(50, pbMain.Width - 50), random.Next(50, pbMain.Height - 50), 0);
             objects.Add(enemy);
+            enemy = new Enemy(random.Next(50, pbMain.Width - 50), random.Next(50, pbMain.Height - 50), 0);
+            objects.Add(enemy);
             objects.Add(player);
+            txtBonus.Text = "Очки: " + bonusCount;
         }
 
         private void pbMain_Paint(object sender, PaintEventArgs e)
